@@ -48,7 +48,9 @@ async function load(file) {
     $('heading').textContent = 'Photo details';
     $('details').replaceChildren(...Object.entries(LABELS).map(([k, label]) => {
       const unsupported = k === 'iptc' && info.type !== 'jpeg';
-      return row(`${label}: ${info.meta[k] ? 'Found' : unsupported ? 'Unsupported' : 'Not found'}`, info.meta[k] || (unsupported ? 'Not read for this format.' : 'Nothing detected.'));
+      const item = row(`${label}: ${info.meta[k] ? 'Found' : unsupported ? 'Unsupported' : 'Not found'}`, info.meta[k] || (unsupported ? 'Not read for this format.' : 'Nothing detected.'));
+      item.open = Boolean(info.meta[k]);
+      return item;
     }));
     $('intro').hidden = $('drop').hidden = true; $('work').hidden = false;
     $('remove').hidden = false; $('download').hidden = true; $('reset').textContent = 'Change Photo';

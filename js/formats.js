@@ -73,7 +73,7 @@ export function readExif(t) {
     orientation: a[0x112] || 1,
     camera: [a[0x10f], a[0x110]].filter(Boolean).join(' '),
     time: sub[0x9003] || a[0x132] || '',
-    gps: g ? (g[2] ? `${deg(g[2], g[1])}, ${deg(g[4], g[3])}` : 'GPS block present') : '',
+    gps: g ? (g[2] ? `${deg(g[2], g[1])}, ${deg(g[4], g[3])}` : '') : '',
     thumbnail: main.next ? 'Embedded thumbnail present' : ''
   };
 }
